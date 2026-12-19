@@ -1,0 +1,52 @@
+# Multi-Tier Licensing Summary (Version 1.1)
+
+This release strictly separates licensing across three distinct legal tiers so that
+academic prose, original verification software, and unmodified third-party Lean
+source excerpts are never conflated.
+
+---
+
+## Tier 1 — Original Exposition & Documentation: CC-BY-4.0
+
+Copyright (c) 2026 Kasım Emre Aksoy
+
+The following original academic writing and documentation files are licensed under
+the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license:
+
+- `corGK_short_note.pdf` and `corGK_short_note.tex`
+- `README.md`, `ATTRIBUTION.md`, `PUBLICATION_ROADMAP.md`, `HOW_TO_USE_TR.md`
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+---
+
+## Tier 2 — Original Verification Scripts & Machine-Readable Certificates: Apache-2.0
+
+Copyright (c) 2026 Kasım Emre Aksoy
+
+All original software scripts, build/verification harnesses, and JSON audit schemas
+authored by Kasım Emre Aksoy in this release are licensed under the **Apache License,
+Version 2.0** (matching Lean 4 and Mathlib4):
+
+- `verify_all.sh`
+- `PrintAxioms.lean` verification harnesses and standalone `lakefile.toml` wrappers
+- `VERIFICATION_CERTIFICATE.json` schema and checksum manifests (`SHA256SUMS.txt`)
+
+See [`LICENSE-CODE-APACHE-2.0`](./LICENSE-CODE-APACHE-2.0) for the full Apache 2.0 terms.
+
+---
+
+## Tier 3 — Unmodified Upstream Lean 4.33.1 Proof Excerpts (`extracted_cones/*/src/`): NOT Relicensed (See `NOTICE`)
+
+All Lean 4 proof source files inside `extracted_cones/*/src/` (`3,326` unique files)
+are verbatim, unmodified minimal transitive-dependency excerpts extracted from
+**Levent Alpöge's November 20, 2026 public Lean 4 (`v4.33.1`) GRH proof archive**
+(`lean.tar.gz`, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`,
+published at https://alpo.ge/).
+
+Because that upstream archive did not include an explicit open-source license file,
+**neither CC-BY-4.0 nor Apache-2.0 applies to `extracted_cones/*/src/`**. All rights,
+authorship, and upstream terms for those files remain exclusively with **Levent Alpöge**
+(and any applicable upstream rights holder). They are included solely for deterministic
+academic reproducibility and independent Lean kernel auditing. See [`NOTICE`](./NOTICE)
+for full provenance, upstream Mathlib4 attribution (Apache-2.0), and takedown/compliance contact.

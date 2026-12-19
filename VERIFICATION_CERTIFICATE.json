@@ -1,0 +1,218 @@
+{
+  "certificate_version": "1.0",
+  "generated_at_utc": "2026-12-13T10:39:06Z",
+  "toolchain": {
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "elan_default_toolchain_preserved": "leanprover/lean4:v4.35.0"
+  },
+  "mathlib": {
+    "repo": "https://github.com/leanprover-community/mathlib4",
+    "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "cache_files_decompressed": 8690,
+    "packages_sharing_strategy": "Shared .lake/packages symlinked from u3_exists_unobstructed/.lake/packages; isolated per-cone .lake/build directories"
+  },
+  "allowed_standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "all_passed": true,
+  "summary": {
+    "verified_cones_count": 5,
+    "total_files_compiled": 4666,
+    "total_olean_produced": 4666,
+    "total_nonempty_loc": 673477,
+    "total_sorry_count": 0,
+    "total_admit_count": 0,
+    "total_axiom_decl_count": 0,
+    "total_native_decide_count": 0
+  },
+  "cones": {
+    "cyclotomic_hv_quad_inertia": {
+      "name": "cyclotomic_hv_quad_inertia",
+      "path": "/home/mathadoor-labs/Desktop/Riemann/02_riemann_math_miner/extracted_cones/cyclotomic_hv_quad_inertia",
+      "root_module": "Development.AutomorphicArithmetic.CyclotomicBounds.ClassNumberBounds.InertiaRamification.HvQuadInertia",
+      "print_axioms_script": "/home/mathadoor-labs/Desktop/Riemann/02_riemann_math_miner/extracted_cones/cyclotomic_hv_quad_inertia/PrintAxioms.lean",
+      "file_count": 16,
+      "built_olean_count": 16,
+      "nonempty_loc": 1389,
+      "total_lines": 1574,
+      "dag_depth": 4,
+      "external_roots": [
+        "Mathlib"
+      ],
+      "build_command": "nice -n 5 lake build",
+      "build_exit_code": 0,
+      "build_jobs": 8721,
+      "build_elapsed_sec": 25.5,
+      "static_scan": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "clean": true
+      },
+      "axioms_check": {
+        "command": "nice -n 5 lake env lean PrintAxioms.lean",
+        "exit_code": 0,
+        "raw_output": "'KStar.Ram.HostDataOf.at_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KStar.Ram.HostDataOf.card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "theorems": {
+          "KStar.Ram.HostDataOf.at_two": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "KStar.Ram.HostDataOf.card": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "only_standard_axioms": true
+      },
+      "status": "VERIFIED"
+    },
+    "u3_graded_lift_local_tame": {
+      "name": "u3_graded_lift_local_tame",
+      "path": "/home/mathadoor-labs/Desktop/Riemann/02_riemann_math_miner/extracted_cones/u3_graded_lift_local_tame",
+      "root_module": "Development.AutomorphicArithmetic.AutomorphicVarieties.UnitaryThreeDeformations.ExistsGradedLiftUnitaryLocalTame",
+      "print_axioms_script": "/home/mathadoor-labs/Desktop/Riemann/02_riemann_math_miner/extracted_cones/u3_graded_lift_local_tame/PrintAxioms.lean",
+      "file_count": 24,
+      "built_olean_count": 24,
+      "nonempty_loc": 3242,
+      "total_lines": 3805,
+      "dag_depth": 4,
+      "external_roots": [
+        "Mathlib"
+      ],
+      "build_command": "nice -n 5 lake build",
+      "build_exit_code": 0,
+      "build_jobs": 8729,
+      "build_elapsed_sec": 39.3,
+      "static_scan": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "clean": true
+      },
+      "axioms_check": {
+        "command": "nice -n 5 lake env lean PrintAxioms.lean",
+        "exit_code": 0,
+        "raw_output": "'UpperTheory.V.UnitaryThreeInertia.exists_graded_lift_unitary_local_tame' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+        "theorems": {
+          "UpperTheory.V.UnitaryThreeInertia.exists_graded_lift_unitary_local_tame": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "only_standard_axioms": true
+      },
+      "status": "VERIFIED"
+    },
+    "u3_exists_unobstructed": {
+      "name": "u3_exists_unobstructed",
+      "path": "/home/mathadoor-labs/Desktop/Riemann/02_riemann_math_miner/extracted_cones/u3_exists_unobstructed",
+      "root_module": "Development.AutomorphicArithmetic.AutomorphicVarieties.UnitaryThreeDeformations.ExistsUnobstructed",
+      "print_axioms_script": "/home/mathadoor-labs/Desktop/Riemann/02_riemann_math_miner/extracted_cones/u3_exists_unobstructed/PrintAxioms.lean",
+      "file_count": 47,
+      "built_olean_count": 47,
+      "nonempty_loc": 6302,
+      "total_lines": 7143,
+      "dag_depth": 5,
+      "external_roots": [
+        "Mathlib"
+      ],
+      "build_command": "nice -n 5 lake build",
+      "build_exit_code": 0,
+      "build_jobs": 8752,
+      "build_elapsed_sec": 48.99,
+      "static_scan": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "implemented_by": 0,
+        "extern": 0,
+        "clean": true
+      },
+      "axioms_check": {
+        "command": "nice -n 5 lake env lean PrintAxioms.lean",
+        "exit_code": 0,
+        "raw_output": "'UpperTheory.V.UnitaryThreeInertia.exists_unobstructed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "theorems": {
+          "UpperTheory.V.UnitaryThreeInertia.exists_unobstructed": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "only_standard_axioms": true
+      },
+      "status": "VERIFIED"
+    },
+    "gsp4_sha_cocycle_derivation": {
+      "name": "gsp4_sha_cocycle_derivation",
+      "root_module": "Development.AutomorphicArithmetic.AutomorphicVarieties.SymplecticGSp4.ExistsQuotientDerivationOfShaCocycle",
+      "lean_files": 1299,
+      "olean_files": 1299,
+      "nonempty_loc": 181103,
+      "dag_depth": 24,
+      "lake_build_exit_code": 0,
+      "lake_jobs": 10004,
+      "static_scan": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "print_axioms": {
+        "UpperTheory.exists_quotientDerivation_of_shaCocycle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "verified_at": "2026-12-13T18:51:44+03:00"
+    },
+    "u3_corGK_engine": {
+      "name": "u3_corGK_engine",
+      "root_module": "Development.AutomorphicArithmetic.AutomorphicVarieties.UnitaryThreeGroups.CorGKOf",
+      "lean_files": 3280,
+      "olean_files": 3280,
+      "nonempty_loc": 481441,
+      "dag_depth": 25,
+      "lake_build_exit_code": 0,
+      "lake_jobs": 11985,
+      "static_scan": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "print_axioms": {
+        "UpperTheory.V.U3.corGK_of": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UpperTheory.V.U3.caseI": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "status": "VERIFIED",
+      "verified_at": "2026-12-14T01:22:26+03:00"
+    }
+  },
+  "pending_cones": {}
+}

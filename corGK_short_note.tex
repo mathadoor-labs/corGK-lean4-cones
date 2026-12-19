@@ -1,0 +1,323 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!65!black,urlcolor=blue!65!black]{hyperref}
+\usepackage[margin=0.86in]{geometry}
+\emergencystretch=3em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\frakm}{\mathfrak{m}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\QDer}{\mathrm{QDer}}
+\newcommand{\PtDer}{\mathrm{PtDer}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title[Standalone Extraction of $\mathrm{U}(3)$, $\mathrm{GSp}_4$, and \texttt{CorGK}]{Standalone Lean 4 Extraction and Line-Anchored Human Exposition of the $\mathrm{U}(3)$ Lifting, $\mathrm{GSp}_4$ $\mathrm{Sha}$-Tangent, and Polynomial Selmer Bounds (\texttt{CorGK}) from Alp\"oge's Original Archive}
+
+\author[K. E. Aksoy]{Kas\i m Emre Aksoy}
+\address{Independent Researcher, Istanbul, T\"urkiye}
+\email{kasimemreaksoy@proton.me}
+\urladdr{https://orcid.org/0009-0009-9200-5274}
+\date{December 19, 2026 (Version 1.1)}
+
+\begin{document}
+
+\begin{abstract}
+On November 20, 2026, Levent Alp\"oge released a $17.37$-million-line Lean~$4$ (\code{v4.33.1}) proof of the Generalized Riemann Hypothesis for Dirichlet $L$-functions \cite{Alpoge2026}. Five days later, Luke Sernau and collaborators produced a $220\times$ shorter Lean~$4$ (\code{v4.35.0}) rewrite (\code{grh-lean}) \cite{Sernau2026}---independently shown by Takamatsu et~al.\ \cite{Takamatsu2026} to be a $99.82\%$ mathematical rewrite sharing only $47$ declarations with the original archive---that bypassed several deep algebraic number theory engines present in the original archive. Most notably, it omitted reducible $\mathrm{U}(3)$ Galois deformation lifting (highlighted by Frank Calegari \cite{Calegari2026} for eliminating Allen--Newton--Thorne's Steinberg hypothesis), first-order $\mathrm{GSp}_4$ Shafarevich cocycle tangent maps, and the uniform polynomial Selmer/cohomology bound \code{CorGK} (which, as traced by Matt Greenberg \cite{Greenberg2026} alongside Calegari's discussion of $K$-group bounds \cite{Calegari2026}, yields polynomial bounds $\log |K_{4m}(\Z)| = O(m^A)$ improving dramatically on Soul\'e's double-exponential bounds \cite{Soule1999}).
+
+Because those components were omitted from \code{grh-lean}, they survive only inside the $175{,}187$-file original archive. Using automated transitive-cone isolation, we extract them into small, self-contained, independently compiled Lean~$4$ (\code{v4.33.1}) packages depending strictly on Mathlib and Lean's three standard axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound})---reducing the conditional \code{CorGK} engine to $3{,}280$ files ($1.87\%$ of the archive, $11{,}985$ \code{lake} jobs), the $\mathrm{GSp}_4$ $\Sha$-derivation theorem to $1{,}299$ files ($0.74\%$), and the $\mathrm{U}(3)$ graded obstruction-killing lifting theorem to just $47$ files ($0.027\%$). We provide exact formal statements, line-anchored human-readable proofs mapped directly to the verified Lean sources, a complete hypothesis ledger separating the novel engine from upstream published inputs (Appendix~A), and a source-line semantic non-vacuity audit across all $3{,}326$ unique extracted files (Appendix~B).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Provenance, and Methodology}
+
+All mathematical theorems stated and explained in this note were originally proved formally by Levent Alp\"oge (with Claude) in the November 20, 2026 Lean~$4.33.1$ archive (\code{lean.tar.gz}, SHA-256 \code{9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc}) \cite{Alpoge2026}. Following the launch of the G.R.H.\ Polymath project \cite{Polymath2026} and Sernau's $220\times$ shortened rewrite \cite{Sernau2026} (confirmed by Takamatsu et~al.\ \cite{Takamatsu2026} to be a structural rewrite rather than dead-code pruning), most community exposition focused on \code{grh-lean}, leaving the dropped algebraic number theory engines inside the monolithic archive. In parallel, Colin Zwanziger \cite{Zwanziger2026} provided an informal exposition of the $\mathrm{U}(3)$ argument in the special case $E = \Q(\sqrt{-3})$ together with an $8$-file Lean patch tightening the exponent in \code{ZK.lemmaK}. Complementing Zwanziger's paper exposition, our contribution is strictly \emph{minimal dependency-cone isolation, independent standalone Lean~$4.33.1$ verification, line-anchored human exposition, and semantic interface auditing}:\footnote{Companion release materials---including the standalone Lean~$4.33.1$ packages, one-command verifier \texttt{verify\_all.sh}, and \texttt{VERIFICATION\_CERTIFICATE.json}---are archived on Zenodo under Concept DOI \url{https://doi.org/10.5281/zenodo.25281864} (Version~1.0.0 at \url{https://doi.org/10.5281/zenodo.25281865}). Licensing is strictly separated by component: this exposition is \texttt{CC-BY-4.0}, our original verification scripts and certificates are \texttt{Apache-2.0}, and unmodified Lean files extracted from \cite{Alpoge2026} remain outside both licenses under upstream authorship/terms (see \texttt{LICENSE} and \texttt{NOTICE}).}
+\begin{enumerate}
+  \item \textbf{Minimal Dependency Cone Isolation:} By indexing all $175{,}187$ files ($15{,}531{,}759$ non-blank/non-comment LOC, $889{,}764$ imports, $1{,}046{,}686$ declarations) into a directed acyclic graph (DAG) database and diffing against \code{grh-compact} ($794$ files, $76{,}149$ LOC), we isolate the dropped algebraic engines into $5$ standalone \code{lake} packages ($3{,}326$ unique files).
+  \item \textbf{Line-Anchored Human Exposition \& Non-Vacuity Ledger:} Every proof step cites exact verified Lean module paths and line numbers, cleanly separating the conditional algebraic engine (\code{UnitaryThreeGroups.CorGKOf}, $3{,}280$ files) from upstream literature formalizations (\code{SmallClassNumbers.CorGKOf}, $170{,}702$ files) in Appendix~A and verifying semantic non-vacuity of the exported definitions in Appendix~B.
+\end{enumerate}
+
+\begin{remark}[Disclosure of Tooling and AI Assistance]
+Automated Python DAG tooling and AI-assisted drafting (GEMINI) were used to extract the minimal import cones, audit source-line correspondence, and assist in preparing this exposition. Every mathematical claim below has been audited directly against the underlying Lean~$4.33.1$ files, standalone compilation and \code{\#print axioms} certification are verified deterministically by the Lean~$4$ kernel (Section~\ref{sec:ledger}), and the author assumes sole responsibility for the accuracy of the presentation.
+\end{remark}
+
+\section{The Polynomial Global Selmer Bound (\texttt{PropGK} and \texttt{CorGK})}
+
+In \code{UnitaryThreeGroups/KatoUse.lean} (lines~36--64), Alp\"oge formulates three propositions inside namespace \code{UpperTheory.V.U3}: \code{OneChar} (single-character trace-congruence bound via admissible rank-$3$ and rank-$2$ Galois representations), \code{PropGK} (single auxiliary prime $p$ integer bound), and \code{CorGK} (global prime-weighted logarithmic bound across arbitrary finite sets of primes $L_s$).
+
+\begin{theorem}[Single-Prime Bound \texttt{PropGK}; \texttt{KatoUse.lean:36--42}, \texttt{OrbEquiv.lean:111}]
+\label{thm:propgk}
+Assume \code{UpperTheory.V.Af.CongruenceNumberRankThree} (recorded in Appendix~A) and \code{OneChar}. For every number field $K$, there exist constants $c_5, A \in \mathbb{N}$ such that for all integers $e \ge 1$, $N \ge 1$, every subgroup $H \le (\Z/N\Z)^\times$, and every prime $p \nmid 30 N |\disc(K)|$, there exists a nonzero integer $M \in \Z \setminus \{0\}$ (denoted \code{NN} in Lean) satisfying
+\begin{equation}\label{eq:propgk-height}
+  \log |M| \le c_5 \cdot \varphi\!\left([(\Z/N\Z)^\times : H]\right) \cdot \bigl(N(e+1)\bigr)^A \cdot \log p,
+\end{equation}
+such that for every algebraic closure $\Omega$ of $\Q$ containing $K$, every prime $\ell \ne p$, and every $\ell$-adic coefficient ring $c$, whenever the $H$-orbit $\mathrm{orb}(c, H)$ of Dirichlet characters contains a good character $\psi$ (\code{GD $\Omega$ $K$ $\ell$ $e$ $\psi$}), every character in the orbit has finite Selmer/cohomology length ($\mathrm{Vlen}(\Omega, c, e, \psi) \ne \top$, with numerical length $V_n(\Omega, c, e, \psi) \in \R$) and, writing $v_\ell(M)$ for the $\ell$-adic valuation of $M$,
+\begin{equation}\label{eq:propgk-val}
+  \sum_{\psi \in \mathrm{orb}(c, H)} V_n(\Omega, c, e, \psi) \le 2 \, v_\ell(M).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Global Bound \texttt{CorGK}; \texttt{KatoUse.lean:44--52}, \texttt{CorGSumLog.lean:37--73}, \texttt{CorGKOf.lean:8}]
+\label{thm:corgk}
+Under the modular input records \code{Inp} and \code{Aut.\allowbreak Automorphy\allowbreak Unramified\allowbreak Coefficients} (discharged unconditionally in \code{SmallClass\allowbreak Numbers.\allowbreak CorGKOf:25} \cite{Alpoge2026}), for every number field $K$ there exist $c_5, A \in \mathbb{N}$ such that for every algebraic closure $\Omega$ of $\Q$ containing $K$, all $e \in \mathbb{N}$, $N \ge 1$, $H \le (\Z/N\Z)^\times$, any two distinct primes $p \ne p'$ coprime to $30 N |\disc(K)|$, any family of $\ell$-adic coefficient rings $\{c_\ell\}$, and any finite set of primes $L_s$ such that each $\ell \in L_s$ admits a good character in $\mathrm{orb}(c_\ell, H)$, one has $\mathrm{Vlen}(\Omega, c_\ell, e, \psi) \ne \top$ for all $\ell \in L_s$, $\psi \in \mathrm{orb}(c_\ell, H)$, and
+\begin{equation}\label{eq:corgk}
+  \sum_{\ell \in L_s} \log(\ell) \sum_{\psi \in \mathrm{orb}(c_\ell, H)} V_n(\Omega, c_\ell, e, \psi)
+  \le 2 c_5 \cdot \varphi\!\left([(\Z/N\Z)^\times : H]\right) \cdot \bigl(N(e+1)\bigr)^A \cdot (\log p + \log p').
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Complete Line-Anchored Proof of $\mathrm{Theorem~\ref{thm:propgk}} \implies \mathrm{Theorem~\ref{thm:corgk}}$ (\texttt{CorGSumLog.lean:6--73})]
+Let $c_5, A \in \mathbb{N}$ be the constants attached to $K$ by Theorem~\ref{thm:propgk}. If $L_s = \emptyset$, the left-hand side of~\eqref{eq:corgk} is $0$ while the right-hand side is nonnegative since $\log p, \log p' \ge 0$ (\code{CorGSumLog.lean:43--48}). Otherwise pick $\ell_0 \in L_s$; goodness of a character in $\mathrm{orb}(c_{\ell_0}, H)$ ensures $e \ge 1$ (\code{L49--L51}).
+
+Apply Theorem~\ref{thm:propgk} twice---once at $p$ and once at $p'$---yielding nonzero integers $M, M' \in \Z \setminus \{0\}$ satisfying~\eqref{eq:propgk-height} at $p$ and $p'$ respectively (\code{L52--L53}). For every $\ell \in L_s$, since $p \ne p'$, at least one of $\ell \ne p$ or $\ell \ne p'$ holds (\code{L59--L64}):
+\begin{itemize}
+  \item If $\ell = p$, then $\ell \ne p'$, so~\eqref{eq:propgk-val} at $p'$ gives $\mathrm{Vlen} \ne \top$ and $\sum_{\psi} V_n \le 2 v_\ell(M') \le 2 v_\ell(M) + 2 v_\ell(M')$.
+  \item If $\ell \ne p$, then~\eqref{eq:propgk-val} at $p$ gives $\mathrm{Vlen} \ne \top$ and $\sum_{\psi} V_n \le 2 v_\ell(M) \le 2 v_\ell(M) + 2 v_\ell(M')$.
+\end{itemize}
+Next, for any nonzero integer $n \in \Z \setminus \{0\}$, the prime powers $\ell^{v_\ell(n)}$ for distinct $\ell \in L_s$ are pairwise coprime and each divides $n$, hence $\prod_{\ell \in L_s} \ell^{v_\ell(n)} \mid n$ and therefore $\prod_{\ell \in L_s} \ell^{v_\ell(n)} \le |n|$ (\code{corG\_sum\_log}, \code{L6--L24}). Taking logarithms gives
+\[
+  \sum_{\ell \in L_s} \log(\ell)\, v_\ell(n) = \log\!\left(\prod_{\ell \in L_s} \ell^{v_\ell(n)}\right) \le \log |n| \qquad (\code{L27--L35}).
+\]
+Applying this inequality to both $n = M$ and $n = M'$ and summing over $\ell \in L_s$ yields
+\begin{align*}
+  \sum_{\ell \in L_s} \log(\ell) \sum_{\psi \in \mathrm{orb}(c_\ell, H)} V_n(\Omega, c_\ell, e, \psi)
+  &\le 2 \sum_{\ell \in L_s} \log(\ell)\, v_\ell(M) + 2 \sum_{\ell \in L_s} \log(\ell)\, v_\ell(M') \\
+  &\le 2 \log |M| + 2 \log |M'| \\
+  &\le 2 c_5 \cdot \varphi\!\left([(\Z/N\Z)^\times : H]\right) \cdot \bigl(N(e+1)\bigr)^A \cdot (\log p + \log p'),
+\end{align*}
+completing the proof (\code{L66--L73}).
+\end{proof}
+
+\begin{remark}[Polynomial $K$-Group Growth, Kernel Boundary, and Constants]
+As traced by Matt Greenberg \cite{Greenberg2026} (and resonating with Frank Calegari's discussion of polynomial $K$-group bounds via reducible modularity lifting \cite{Calegari2026}), specializing Theorem~\ref{thm:corgk} via Poitou--Tate duality and Quillen--Lichtenbaum/Voevodsky yields a polynomial upper bound $\log |K_{4m}(\Z)| = O(m^A)$ simultaneously across odd primes $\ell > 5$ with $(\ell - 1) \nmid 4m$, improving drastically upon Soul\'e's double-exponential bound ($\log p > n^{224 n^4}$) obtained via Voronoi reduction of perfect quadratic forms \cite{Soule1999}. We emphasize two strict boundaries of formalization: (i) the Quillen--Lichtenbaum/Voevodsky identification $K_{4m}(\Z)[\ell^\infty] \cong H^2_{\text{\'et}}(\Z[1/\ell], \Z_\ell(2m+1))$ and the $2$-primary factor remain external informal bridges outside the Lean kernel; and (ii) the constants $c_5, A \in \mathbb{N}$ are existential in \code{KatoUse.lean:37,45}. The full $3{,}280$-file conditional engine \code{u3\_corGK\_engine} verifying \code{UpperTheory.V.U3.corGK\_of} and \code{UpperTheory.V.U3.caseI} is independently compiled and \code{\#print axioms}-certified outside the $175{,}187$-file archive (Section~\ref{sec:ledger}).
+\end{remark}
+
+\section{Graded Obstruction-Killing Lifting for $\mathrm{U}(3)$ Deformations}
+
+The core rank-$3$ deformation engine \code{UpperTheory.V.UnitaryThreeInertia.exists\_unobstructed} (located in \code{UnitaryThreeDeformations/ExistsUnobstructed.lean}) is isolated into a standalone $47$-file ($6{,}302$ LOC) Lean~$4.33.1$ package (\code{u3\_exists\_unobstructed}) compiled and verified independently with zero external axioms.
+
+\begin{theorem}[Graded Obstruction-Killing Lifting; \texttt{ExistsUnobstructed.lean:14--22}]
+\label{thm:u3-unobstructed}
+Let $\calO$ be a complete characteristic-$0$ DVR with finite residue field $k = \calO/\frakm_\calO$, let $G, \Gamma$ be compact Hausdorff totally disconnected topological groups, let $\iota$ be a finite set of places, and let $F : \mathrm{Frame}(\calO, G, \Gamma, \iota)$ be a valid, locally unobstructed frame (\code{F.Ok}, \code{F.LocVan}) with marked element $g_1$ (\code{F.Marked $g_1$}). Let $p : R \twoheadrightarrow R'$ be a surjective morphism of coefficient $\calO$-algebras equipped with a $\Z$-grading $\mathcal{A}$ on $R$ such that $\ker(p)$ is a graded small extension of degree $j$ (\code{SmallExt $\calO$ $\mathcal{A}$ ($\ker p$) $j$}). Suppose the graded obstruction space $F.\mathrm{Ob}(j)$ is finite-dimensional over $k$ and satisfies the pigeonhole inequality
+\begin{equation}\label{eq:pigeonhole}
+  |k|^{\dim_k F.\mathrm{Ob}(j)} < |\ker(p)|.
+\end{equation}
+Write $\mathcal{G}_3$ (\code{GG 3}) for the rank-$3$ Clozel--Harris--Taylor unitary group scheme. Then for every marked point $r' : \Gamma \to \mathcal{G}_3(R')$ (\code{F.IsPt $g_1$ $r'$}) whose matrix entries lift set-theoretically to graded matrices in $\mathcal{A}$, there exist a coefficient $\calO$-algebra $R''$, a factorization $p = q \circ p_1$ with $p_1 : R \twoheadrightarrow R''$ surjective and $q : R'' \twoheadrightarrow R'$ \textbf{non-injective}, and a global lift $r : \Gamma \to \mathcal{G}_3(R'')$ satisfying \code{F.IsPt $g_1$ $r$} and $q_*(r) = r'$.
+\end{theorem}
+
+\begin{proof}[Complete Line-Anchored Proof (\texttt{ExistsUnobstructed.lean:23--127})]
+\textbf{Step 1 (Global graded set-theoretic lift and local lifts, \code{L24--L53}):}
+Since $\ker(p)$ is a small extension, $R'$ is finite and $\frakm_R \cdot \ker(p) = 0$ (\code{L24--L28}). By \code{exists\_setLift} (\code{L32--L37}), choose a locally constant graded set-theoretic section $s : \Gamma \to \mathcal{G}_3(R)$ reducing to $r'$ modulo $\ker(p)$ with multiplier character $F.\eta$. At each place $v \in \iota$, with local decomposition group $F.D_v$ and continuous localization homomorphism $\mathrm{loc}_v = F.\mathrm{loc}_v : F.D_v \to \Gamma$, split into three cases (\code{L38--L47}):
+\begin{itemize}
+  \item if $v = F.v_\ell$, apply \code{exists\_graded\_lift\_unitary\_local\_tame} (independently verified in our $24$-file cone \code{u3\_graded\_lift\_local\_tame}, \code{L42--L43});
+  \item if $v \in F.S_b$, apply \code{exists\_lift\_d} (\code{L44--L45});
+  \item otherwise (unramified place), apply \code{exists\_lift\_u} (\code{L46}).
+\end{itemize}
+This yields locally constant local homomorphisms $\rho_v : F.D_v \to \mathcal{G}_3(R)$ lifting $r' \circ \mathrm{loc}_v$ and satisfying the local condition \code{F.LocAt $v$ $\rho_v$}.
+
+\textbf{Step 2 (Framed graded $2$-cocycle family, \code{L54--L95}):}
+Writing $\exp$ (\code{hS.ex}) for the square-zero exponential map $M_3(\ker p) \to \ker(\mathcal{G}_3(R) \to \mathcal{G}_3(R'))$, measure the failure of $s$ to be a global homomorphism and to match $\rho_v$ locally via
+\[
+  s(x)\, s(y)\, s(x y)^{-1} = \exp(K(x, y)) \;\; (x, y \in \Gamma), \qquad
+  s(\mathrm{loc}_v(g))\, \rho_v(g)^{-1} = \exp(A_v(g)) \;\; (g \in F.D_v),
+\]
+where $K : \Gamma \times \Gamma \to M_3(\ker p)$ and $A_v : F.D_v \to M_3(\ker p)$ have matrix entries supported in weight $j$ and are locally constant (\code{L56--L72}). Pushing forward by any $\calO$-linear functional $\varphi : \ker(p) \to k$ yields a continuous framed $2$-cocycle $(\kappa(\varphi), \alpha(\varphi)) \in F.\mathrm{framedTwoCocycles}(j)$ (\code{L73--L95}).
+
+\textbf{Step 3 (Pigeonhole obstruction annihilation, \code{L96--L108}):}
+Since $\frakm_\calO \cdot \ker(p) = 0$, the dual space $\Hom_\calO(\ker p, k)$ has cardinality $|\ker(p)|$ (\code{L100--L103}). By hypothesis~\eqref{eq:pigeonhole},
+\[
+  |F.\mathrm{Ob}(j)| = |k|^{\dim_k F.\mathrm{Ob}(j)} < |\ker(p)| = |\Hom_\calO(\ker p, k)|.
+\]
+Hence the $\calO$-linear obstruction map $\varphi \mapsto [(\kappa(\varphi), \alpha(\varphi))] \in F.\mathrm{Ob}(j)$ cannot be injective (\code{L98--L105}). Choosing distinct $\varphi_1 \ne \varphi_2$ with equal image gives a nonzero functional $\varphi = \varphi_1 - \varphi_2 \ne 0$ whose framed $2$-cocycle is a framed $2$-coboundary (\code{L106--L108}).
+
+\textbf{Step 4 (Small-extension factorization and global lift, \code{L109--L127}):}
+Factor $p = q \circ p_1$ through $R'' = R / \ker(\varphi)$ via \code{exists\_small\_extension\_factorization\_of\_functional} (\code{L109}), yielding a surjective $p_1 : R \twoheadrightarrow R''$ and a non-injective surjection $q : R'' \twoheadrightarrow R'$ whose kernel is $1$-dimensional over $k$ (identified via $\varphi$). Because $(\kappa(\varphi), \alpha(\varphi))$ is now a coboundary, \code{unobs} produces a global homomorphism $r : \Gamma \to \mathcal{G}_3(R'')$ lifting $r'$ up to framing adjustment, and \code{lift\_along\_surjection\_graded} upgrades $r$ to a marked point $r_2 : \Gamma \to \mathcal{G}_3(R'')$ with \code{F.IsPt $g_1$ $r_2$} and $q_*(r_2) = r'$ (\code{L113--L127}).
+\end{proof}
+
+\section{First-Order $\mathrm{GSp}_4$ Tangent Injection from $\Sha_\ell$ Cocycles}
+
+The symplectic tangent map \code{UpperTheory.exists\_quotientDerivation\_of\_shaCocycle} (in \code{SymplecticGSp4/ExistsQuotientDerivationOfShaCocycle.lean}, lines~252--263) is isolated into a standalone $1{,}299$-file ($181{,}103$ LOC) Lean~$4.33.1$ package (\code{gsp4\_sha\_cocycle\_derivation}) compiled and verified independently across $10{,}004$ \code{lake} jobs with zero external axioms.
+
+\begin{theorem}[$\Sha_\ell$ Cocycle to Weighted $\mathrm{GSp}_4$ Quotient Derivation; \texttt{L252--L263}]
+\label{thm:gsp4-sha}
+Let $\Omega$ be an algebraic closure of $\Q$, $\ell$ a prime, $c$ an $\ell$-adic coefficient datum with ring $c.\calO$, $D : \mathrm{Raw}\;\Omega\;c$ a good symplectic datum (\code{D.Good}) with ambient character $\Psi = D.\Psi$, framing places $D.T$, and root matrix $X_m \in \mathfrak{sp}_4(c.\calO)$ of symplectic weight $-w_\Psi$. Let $L$ be a local framed deformation base (algebra $L.B$), and let $F$ be a global framed deformation ring over $L$ (algebra $F.U$, structural map $F.i : L.B \to F.U$, universal lift $F.r$, and framing matrices $F.\alpha(v)$ for $v \in D.T$). For $a \in c.\calO$, write $\overline{\,\cdot\,} : c.\calO \twoheadrightarrow Q := c.\calO / (a)$ for reduction modulo $(a)$, and let $z : G_\Q \to Q$ be a Shafarevich cocycle (\code{D.ShaCoc $a$ $z$}). Then there exist a quotient derivation $D_b \in \QDer(F.W.\mathrm{origin}, a)$ (into $Q$) and a local point derivation $D_B \in \PtDer(L.W.\mathrm{origin}, c.\calO)$ (into $c.\calO$) such that:
+\begin{enumerate}
+  \item $D_B$ has exact symplectic weight $-w_\Psi$ (\code{HasWt $L.W.\mathrm{part}$ $(-w_\Psi)$ $D_B$});
+  \item $D_b(F.i(x)) = \overline{D_B(x)}$ for all $x \in L.B$;
+  \item $D_b(F.r.\mathrm{hom}(g)_{ij}) = \overline{(X_m \cdot D.r_0(g))_{ij}} \cdot z(g)$ for all $g \in G_\Q$ and $i, j \in \mathrm{Fin}\;4$;
+  \item $D_b(F.\alpha(v)_{ij}) = 0$ for all framing places $v \in D.T$ and $i, j \in \mathrm{Fin}\;4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Complete Line-Anchored Proof (\texttt{ExistsQuotientDerivationOfShaCocycle.lean:14--263})]
+Consider the trivial square-zero thickening $c.\calO \oplus Q$ (\code{TrivSqZeroExt $c.\calO$ $Q$}). Using the root matrix $X_m \in \mathfrak{sp}_4(c.\calO)$ of symplectic weight $-w_\Psi$ (\code{Xm\_sp}, \code{Xm\_wt}, \code{L76--L82}), form the twisted first-order matrix representation
+\begin{align*}
+  \mathrm{tw}(A, B, q) &:= A + (B \cdot q)\,\varepsilon \in M_4(c.\calO \oplus Q), \\
+  r(g) &:= \mathrm{tw}\!\bigl(D.r_0(g),\; X_m D.r_0(g),\; z(g)\bigr) \qquad (\code{L14--L52},\; \code{L177--L184}).
+\end{align*}
+The diagonal commutator identity $D.r_0(g) X_m = \Psi(g)^{-1} X_m D.r_0(g)$ (\code{dg\_comm}, \code{L53--L56}, \code{L187--L192}) together with the cocycle law for $z$ implies that $r$ is a continuous homomorphism into $\GSp_4(c.\calO \oplus Q)$ (\code{tw\_gsp}, \code{dg\_gsp}, \code{dg\_adj}, \code{L44--L75}).
+
+Because $z$ is locally a coboundary on each decomposition group $D.G_p(v)$ ($v \in D.T$), lift the local coboundary scalars $m_v \in Q$ to $\tilde{m}_v \in c.\calO$ (\code{L255--L260}). By \code{exists\_local\_first\_order\_lifts} (\code{L185}) and the universal property of the local base $L$ (\code{L186}), obtain a $c.\calO$-algebra map $y_B : L.B \to c.\calO[\varepsilon]/(\varepsilon^2)$ realizing the local tangent vectors $(-\tilde{m}_v) X_m \in \mathfrak{sp}_4(c.\calO)$ of pure weight $-w_\Psi$. Applying \code{smoothPt\_weightedPresentation\_of\_pointDerivations} (\code{L198--L200}) ensures $y_B$ yields a weight-$-w_\Psi$ point derivation $D_B$ (\code{L235--L238}).
+
+Composing $y_B$ with the natural map $c.\calO[\varepsilon]/(\varepsilon^2) \to c.\calO \oplus Q$ and taking trivial framings $\alpha_v = I_4$ yields a valid framed deformation (\code{IsFr}, \code{L204--L216}). The universal property of $F$ (\code{L217--L225}) induces a unique algebra map $y : F.U \to c.\calO \oplus Q$ whose first projection equals the origin map $F.W.\mathrm{origin}$. Extracting the second projection via the derivation equivalence \code{der\_hom} (\code{L233--L234}) yields $D_b \in \QDer(F.W.\mathrm{origin}, a)$ satisfying conditions (1)--(4) (\code{L237--L248}, \code{L261--L263}).
+\end{proof}
+
+\section{Standalone Lean~$4.33.1$ Verification Ledger}\label{sec:ledger}
+
+All extracted cones below are stored independently of the $175{,}187$-file archive and compiled on \code{leanprover/lean4:v4.33.1} against Mathlib rev.\ \code{0df444a360eaa60ab8c11dca51a86af692955474} with $0$ \code{sorry}, $0$ \code{admit}, $0$ custom \code{axiom}, and $0$ \code{native\_decide}:
+
+\begin{center}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Standalone Package & Files & LOC & Depth & Status & Axioms (\texttt{\#print axioms}) \\
+\midrule
+\texttt{cyclotomic\_hv\_quad\_inertia} & $16$ & $1{,}389$ & $4$ & PASS ($8{,}721$ jobs) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{u3\_graded\_lift\_local\_tame} & $24$ & $3{,}242$ & $4$ & PASS ($8{,}729$ jobs) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{u3\_exists\_unobstructed} & $47$ & $6{,}302$ & $5$ & PASS ($8{,}752$ jobs) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{gsp4\_sha\_cocycle\_derivation} & $1{,}299$ & $181{,}103$ & $24$ & PASS ($10{,}004$ jobs) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{u3\_corGK\_engine} & $3{,}280$ & $481{,}441$ & $25$ & PASS ($11{,}985$ jobs) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\midrule
+\textbf{Unique union ($5$ nested cones)} & $\mathbf{3{,}326}$ ($4{,}666$ pkg.) & $\mathbf{487{,}943}$ & $\le 25$ & \textbf{5/5 PASS} & \textbf{Standard axioms only} \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+
+\appendix
+\section{Explicit Hypothesis Ledger for \texttt{UnitaryThreeGroups.CorGKOf}}
+
+To give readers a clean boundary between the novel $\mathrm{U}(3)$/$\mathrm{GSp}_4$ engine ($3{,}280$ files in \code{u3\_corGK\_engine}) and upstream literature inputs ($170{,}702$ files in \code{SmallClassNumbers.CorGKOf}), Table~\ref{tab:inp} enumerates every field of the two hypothesis records \code{UpperTheory.V.U3.Inp} and \code{UpperTheory.V.Aut.\allowbreak AutomorphyUnramified\allowbreak Coefficients} with their exact unambiguous paths under the archive prefix $\mathcal{D} := \code{Development/AutomorphicArithmetic/AutomorphicVarieties/}$ (note that \code{AutomorphicCases/AutomorphyUnramifiedCoefficients.lean} is distinct from the homonymous module under \code{DenseThresholdCases/}).
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.37\textwidth} >{\raggedright\arraybackslash}p{0.36\textwidth} @{}}
+\toprule
+Hypothesis Field & Exact Path under $\mathcal{D}$ & Mathematical Role \\
+\midrule
+\texttt{CohInp} (\texttt{loc}, \texttt{pt}, \texttt{gf}, \texttt{ge}, \texttt{lemK}) & \texttt{UnitaryThreeGroups/\allowbreak KatoUse.lean:19--24} & Local/global Galois cohomology, Poitou--Tate, Euler char., \texttt{LemmaK} \\
+\texttt{lemM}, \texttt{lemM'} & \texttt{CommutativeAlgebra/\allowbreak OrbitVanishingLocal.lean:111--128} & Weighted-ring intersection bound \& $\mathrm{length}_{\calO}(M) \le \mathrm{cotLen}$ \\
+\texttt{lemP} & \texttt{CommutativeAlgebra/\allowbreak FramedTwoCoboundaries.lean:249} & Graded presentation bound for framed $2$-coboundaries \\
+\texttt{kato} (\texttt{KatoUse}) & \texttt{UnitaryThreeGroups/\allowbreak KatoUse.lean:13--17} & Bloch--Kato Selmer vanishing for weight-$(2e+1)$ newform twists \cite{Kato2004} \\
+\texttt{adK}, \texttt{adQ} & \texttt{AutomorphicForms/\allowbreak CongruenceNumber\allowbreak RankThree.lean:169--185} & Adjoint Bloch--Kato Selmer vanishing over $K$ and $\Q$ \\
+\texttt{newAut} & \texttt{AutomorphicForms/\allowbreak CongruenceNumber\allowbreak RankThree.lean:98--100} & Automorphy of weight-$k$ newform Galois representations \\
+\texttt{number} (\texttt{CongruenceNumber\allowbreak RankThree}) & \texttt{AutomorphicForms/\allowbreak CongruenceNumber\allowbreak RankThree.lean:125--140} & Polynomial-height integer $M$ bounding $\prod \|\mathrm{tr}(\rho(\mathrm{Frob}_w^{-1})) - \mathrm{eis}_3\|$ \\
+\texttt{AutomorphyUnramified\allowbreak Coefficients} & \texttt{AutomorphicCases/\allowbreak AutomorphyUnramified\allowbreak Coefficients.lean:12--27} & Existence of marked $g_1$ with \texttt{FinA} (finite wt-$0$), \texttt{AutB} (Type I), \texttt{LemW} (Type II) \\
+\bottomrule
+\end{tabular}
+\caption{Exact formal interface separating \texttt{u3\_corGK\_engine} ($3{,}280$ files) from the full unconditional discharge in \texttt{SmallClassNumbers.CorGKOf} ($170{,}702$ files).}
+\label{tab:inp}
+\end{table}
+
+\section{Semantic Fidelity and Non-Vacuity Audit of Exported Definitions}
+
+Because the Lean~$4$ kernel validates logical derivation $P \to Q$ without automatically ruling out vacuous custom predicates (such as \code{def ... : Prop := True}), we audited both the full $3{,}326$-file unique cone union and every exported symbol appearing in Theorems~\ref{thm:propgk}--\ref{thm:gsp4-sha}. Across all $3{,}326$ unique \code{.lean} files, there are \textbf{$0$ occurrences} of the geometric placeholders (\code{anyGeometry}, \code{geoDegenerate}) discussed in main-branch audits, and \textbf{$0$ vacuous \code{:= True} definitions} inside any target theorem or hypothesis record (the only $2$ \code{def ... : Prop := True} lines in the entire $3{,}326$-file union are explicitly named internal \code{trivialClassCondition} helpers in \code{Formalism/LocalToGlobal/ProjectiveLattices/\{RegPFree,ValSetAlgSubset\}.lean}). Table~\ref{tab:nonvac} anchors the concrete mathematical content of every key exported definition directly to its source location under $\mathcal{D}$.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.39\textwidth} >{\raggedright\arraybackslash}p{0.38\textwidth} @{}}
+\toprule
+Symbol & Exact Source Location under $\mathcal{D}$ & Verified Non-Vacuous Definition Summary \\
+\midrule
+\texttt{Vlen}, \texttt{Vn} & \texttt{HeightAndVanishing/\allowbreak DirichletPrimeToL\allowbreak PartMulLPowerPart.lean:116--118} & $\mathrm{Vlen} := \code{Chr.V'}\;\ell\;N\;e\;(\code{dirG}\;\Q\;\Omega\;\psi) \in \mathbb{N}\cup\{\infty\}$ (exact $\calO$-module Selmer length); $\mathrm{Vn} := \code{Chr.nrm}$ \\
+\texttt{GD} & \texttt{HeightAndVanishing/\allowbreak Counts.lean:9--20} & $10$ explicit arithmetic fields ($\ell \ne 2$, $1 \le e$, $2 \mid N$, $\ell \nmid \ord(\psi)$, $\psi_\ell^2=1$, \code{PsiEven}, $[K:\Q]=2$, CM, $\ell \nmid |\disc K| h_K$, $\gcd(|\disc K|, N)=1$) \\
+\texttt{BlochKatoSelmer\allowbreak Vanishes} & \texttt{AutomorphicForms/\allowbreak BlochKatoSelmer\allowbreak Vanishes.lean:144} & $\forall c \in Z^1(\rho),\; \code{IsBK}\;\ell\;\rho\;c \implies c \in B^1(\rho)$ (genuine $1$-cocycle Selmer vanishing) \\
+\texttt{Frame}, \texttt{Frame.Ok} & \texttt{UnitaryThreeDeformations/\allowbreak AdjointDiagonal\allowbreak RepPreservesWeightPiece.lean:94--102, 147--156} & $8$-field Galois frame + $9$ structural conditions ($2 \in \calO^\times$, continuous $\pi$, locally constant $\eta,\Psi$, $c^2=1$, $\eta(c)=-1$, $\Psi(c)=1$, closed $D_v$) \\
+\texttt{GG} ($\mathcal{G}_m$) & \texttt{UnitaryThreeGroups/\allowbreak UnitaryThree\allowbreak ReflectionRight.lean:128} & $\GL_m(R) \rtimes_{\code{sgnAct}} \Z^\times$ (exact CHT unitary semidirect group scheme) \\
+\texttt{Raw}, \texttt{Raw.Good} & \texttt{SymplecticGSp4/\allowbreak DecompSigmaOrd.lean:34--43, 94--105} & $7$-field Galois/place datum + $11$ arithmetic conditions ($\ell \ne 2$, $2,\ell \in S$, $2 \le e$, \code{IsCC}, unramified away from $S$, $\Psi(c)=1$, $\omega^{\ell-1}=1$) \\
+\texttt{ShaCoc} & \texttt{SymplecticGSp4/\allowbreak EntryMem.lean:21--26} & $5$-field structure: locally constant $1$-cocycle for $\Psi^{-1}$, unramified outside $T$, $z(g_0)=0$, locally coboundary on each $G_p(v)$ ($v \in T$) \\
+\texttt{PtDer}, \texttt{QDer} & \texttt{CommutativeAlgebra/\allowbreak ResMapBijective.lean:231--237}; \texttt{SymplecticGSp4/\allowbreak ExDefs.lean:15} & Submodule of $\calO$-linear maps satisfying exact Leibniz rule $D(fg) = x(f)\cdot D(g) + x(g)\cdot D(f)$ into $\calO/(a)$ \\
+\bottomrule
+\end{tabular}
+\caption{Source-line semantic fidelity and non-vacuity audit of exported definitions across the $3{,}326$-file union.}
+\label{tab:nonvac}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{Alpoge2026}
+L.~Alp\"oge,
+\emph{Remark on the Generalized Riemann Hypothesis} and Lean~$4$ (\texttt{v4.33.1}) proof archive (\texttt{lean.tar.gz}),
+November 20, 2026,
+\url{https://alpo.ge/}.
+
+\bibitem{Calegari2026}
+F.~Calegari,
+\emph{Bounds on $K$-groups and reducible modularity lifting},
+Perspectives on Arithmetic Geometry (blog), November 25, 2026,
+\url{https://galoisrepresentations.org/2026/11/25/bounds-on-k-groups-and-reducible-modularity-lifting/}.
+
+\bibitem{Greenberg2026}
+M.~Greenberg,
+\emph{Remarks on \texttt{CorGK} and polynomial upper bounds for $|K_{4m}(\mathbb{Z})|$},
+G.R.H.\ Polymath Zulip (\texttt{\#Selmer groups > K-group bounds}), November 28, 2026,
+\url{https://rh-polymath.zulipchat.com/}.
+
+\bibitem{Kato2004}
+K.~Kato,
+\emph{$p$-adic Hodge theory and values of zeta functions of modular forms},
+Ast\'erisque \textbf{295} (2004), 117--290.
+
+\bibitem{Polymath2026}
+A.~Sahay, W.~Sawin, and L.~Silberman,
+\emph{G.R.H.\ Polymath},
+guest post on Terence Tao's blog, November 24, 2026,
+\url{https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/}.
+
+\bibitem{Sernau2026}
+L.~Sernau et~al.,
+\emph{\texttt{grh-lean}: A short Lean~$4$ proof of the Generalized Riemann Hypothesis},
+GitHub repository, November 25, 2026,
+\url{https://github.com/lsernau/grh-lean}
+(independent verification by A.~V.~Sutherland at \url{https://math.mit.edu/~drew/shortgrh/}).
+
+\bibitem{Soule1999}
+C.~Soul\'e,
+\emph{Perfect forms and the Vandiver conjecture},
+J.\ Reine Angew.\ Math.\ \textbf{517} (1999), 209--221.
+
+\bibitem{Takamatsu2026}
+T.~Takamatsu et~al.,
+\emph{Declaration-graph anatomy of the \texttt{grh-lean} simplification},
+arXiv preprint \texttt{arXiv:2611.38669}, November 2026,
+\url{https://arxiv.org/abs/2611.38669}.
+
+\bibitem{Zwanziger2026}
+C.~Zwanziger,
+\emph{Three characters and arithmetic torsion (\texttt{grh-arithmetic-torsion})},
+GitHub repository and exposition (\texttt{three-characters-revised.pdf}), December 3, 2026,
+\url{https://github.com/zwanzigerc/grh-arithmetic-torsion}.
+
+\end{thebibliography}
+
+\end{document}
