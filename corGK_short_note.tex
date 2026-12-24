@@ -95,7 +95,7 @@ To prevent the isolated theorems from reading as disconnected technical islands,
 \end{enumerate}
 
 \begin{remark}[Disclosure of Tooling, AI Assistance, and Revision History (v1.2.0)]
-Automated Python dependency-graph tooling and AI-assisted drafting were used under direct human supervision to extract minimal import cones, audit source-line correspondence, and assist in preparing this exposition. Every mathematical claim below has been audited directly against the underlying Lean~$4.33.1$ files, standalone compilation and \code{\#print axioms} certification are verified deterministically by the Lean~$4$ kernel and external checkers (Section~\ref{sec:ledger}), and the author assumes sole responsibility for the accuracy of the presentation. Relative to Version~1.1.0 (\code{10.5281/zenodo.25409153}), Version~1.2.0 corrects bibliographic metadata for \cite{Calegari2026} (\emph{Persiflage}) and \cite{Takamatsu2026} (K.~Takamatsu et~al.), expands citations from $9$ to $23$, adds the architectural bridge, \code{OneCharOf}/\code{OrbEquiv} proof blueprint, Section~\ref{sec:cyclotomic} (\code{cyclotomic\_hv\_\allowbreak quad\_inertia}), $6$-run multi-checker replay telemetry, PBOM~v1.1.0 digests, threat model, zero-redistribution reconstruction manifests, and the empirical \code{trivialClassCondition} reachability proof plus six additional audited symbols in Appendix~B.
+Automated Python dependency-graph tooling and Google Gemini (December~2026) were used under direct human supervision to extract minimal import cones, audit source-line correspondence, and assist in preparing this exposition. Every mathematical claim below has been audited directly against the underlying Lean~$4.33.1$ files, standalone compilation and \code{\#print axioms} certification are verified deterministically by the Lean~$4$ kernel and external checkers (Section~\ref{sec:ledger}), and the author assumes sole responsibility for the accuracy of the presentation. Relative to Version~1.1.0 (\code{10.5281/zenodo.25409153}), Version~1.2.0 corrects bibliographic metadata for \cite{Calegari2026} (\emph{Persiflage}) and \cite{Takamatsu2026} (K.~Takamatsu et~al.), expands citations from $9$ to $23$, adds the architectural bridge, \code{OneCharOf}/\code{OrbEquiv} proof blueprint, Section~\ref{sec:cyclotomic} (\code{cyclotomic\_hv\_\allowbreak quad\_inertia}), $6$-run multi-checker replay telemetry, PBOM~v1.1.0 digests, threat model, zero-redistribution reconstruction manifests, and the empirical \code{trivialClassCondition} reachability proof plus six additional audited symbols in Appendix~B.
 \end{remark}
 
 \section{The Polynomial Global Selmer Bound (\texttt{PropGK} and \texttt{CorGK})}\label{sec:corgk}
@@ -257,23 +257,23 @@ All local builds, PBOM scans, and multi-checker replays were executed on a singl
 
 \begin{table}[h]
 \centering
-\scriptsize
+\footnotesize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrll@{}}
 \toprule
-Standalone Package & Files & LOC & Depth & Jobs (Build Time) & PBOM~v1.1.0 \code{tree\_sha256} & Axioms (\code{\#print axioms}) \\
+Standalone Package & Files & LOC & Depth & Jobs (Build Time) & PBOM \code{tree\_sha256} & Axioms\textsuperscript{\dag} \\
 \midrule
-\code{cyclotomic\_hv\_\allowbreak quad\_inertia} & $16$ & $1{,}389$ & $4$ & $8{,}721$ ($25.5\;\text{s}$) & \code{c19b25f36c9b81bd} & \code{[propext, Classical.choice, Quot.sound]} \\
-\code{u3\_graded\_lift\_\allowbreak local\_tame} & $24$ & $3{,}242$ & $4$ & $8{,}729$ ($39.3\;\text{s}$) & \code{14d3f444a75b8435} & \code{[propext, Classical.choice, Quot.sound]} \\
-\code{u3\_exists\_unobstructed} & $47$ & $6{,}302$ & $5$ & $8{,}752$ ($49.0\;\text{s}$) & \code{39863e52bb73bf8e} & \code{[propext, Classical.choice, Quot.sound]} \\
-\code{gsp4\_sha\_cocycle\_\allowbreak derivation} & $1{,}299$ & $181{,}103$ & $24$ & $10{,}004$ (PASS) & \code{67b8d67a55b287a6} & \code{[propext, Classical.choice, Quot.sound]} \\
-\code{u3\_corGK\_engine} & $3{,}280$ & $481{,}441$ & $25$ & $11{,}985$ (PASS) & \code{b587dd03617d558f} & \code{[propext, Classical.choice, Quot.sound]} \\
+\code{cyclotomic\_hv\_quad\_inertia} & $16$ & $1{,}389$ & $4$ & $8{,}721$ ($25.5\;\text{s}$) & \code{c19b25f36c9b81bd} & Std.\ $3$ only \\
+\code{u3\_graded\_lift\_local\_tame} & $24$ & $3{,}242$ & $4$ & $8{,}729$ ($39.3\;\text{s}$) & \code{14d3f444a75b8435} & Std.\ $3$ only \\
+\code{u3\_exists\_unobstructed} & $47$ & $6{,}302$ & $5$ & $8{,}752$ ($49.0\;\text{s}$) & \code{39863e52bb73bf8e} & Std.\ $3$ only \\
+\code{gsp4\_sha\_cocycle\_derivation} & $1{,}299$ & $181{,}103$ & $24$ & $10{,}004$ (PASS\textsuperscript{*}) & \code{67b8d67a55b287a6} & Std.\ $3$ only \\
+\code{u3\_corGK\_engine} & $3{,}280$ & $481{,}441$ & $25$ & $11{,}985$ (PASS\textsuperscript{*}) & \code{b587dd03617d558f} & Std.\ $3$ only \\
 \midrule
-\textbf{Unique union ($5$ nested cones)} & $\mathbf{3{,}326}$ ($4{,}666$ pkg.) & $\mathbf{487{,}943}$ & $\le 25$ & \textbf{5/5 PASS} & \textbf{5/5 PBOM Valid} & \textbf{0 hits (12 vectors) $\cdot$ Std.\ axioms only} \\
+\textbf{Unique union ($5$ nested cones)} & $\mathbf{3{,}326}$ ($4{,}666$) & $\mathbf{487{,}943}$ & $\le 25$ & \textbf{5/5 PASS} & \textbf{5/5 PBOM Valid} & \textbf{0 hits (12 vec.)} \\
 \bottomrule
 \end{tabular}%
 }
-\caption{Standalone Lean~$4.33.1$ build ledger, PBOM~v1.1.0 canonical \code{tree\_sha256} prefixes, and axiom certification across all five cones (\code{VERIFICATION\_CERTIFICATE.json}).}
+\caption{Standalone Lean~$4.33.1$ build ledger, PBOM~v1.1.0 canonical \code{tree\_sha256} prefixes, and axiom certification across all five cones (\code{VERIFICATION\_CERTIFICATE.json}). \textsuperscript{\dag}Every cone depends strictly on \code{[propext, Classical.choice, Quot.sound]} (Listing~1). \textsuperscript{*}Wall-clock time was not logged for the two largest cones; \code{exit 0} and job counts are recorded in the certificate.}
 \label{tab:ledger}
 \end{table}
 
@@ -284,11 +284,13 @@ Standalone Package & Files & LOC & Depth & Jobs (Build Time) & PBOM~v1.1.0 \code
 \end{lstlisting}
 
 \subsection{Multi-Kernel Independent Replay on \texorpdfstring{\code{u3\_exists\_unobstructed\_v435}}{u3_exists_unobstructed_v435}}
-To reduce single-kernel trusted-computing-base (TCB) exposure on the standalone $\mathrm{U}(3)$ obstruction-killing cone, we ported \code{u3\_exists\_unobstructed} ($47$ files, $6{,}302$ LOC) to \code{leanprover/lean4:v4.35.0}, exported its $31{,}224$ environment declarations (\code{export\_sha256: 98e43b22f38fd699\allowbreak e24973123da601eb\allowbreak 03dd10e03dc06e36\allowbreak 2e0c447fefebce41}), and executed \textbf{$6$ verification runs across $3$ independent checker implementation families}---the Lean~$4$ C++ reference kernel/\code{lean4checker}, the Rust independent checker \code{nanoda\_bin 0.4.17} \cite{BaileyNanoda} (with strict $3$-axiom whitelist), and the Lean-in-Lean verified kernel family \code{con-leche}/\code{con-ron} (aligned with \cite{Carneiro2025}). All $6/6$ runs passed cleanly (Table~\ref{tab:multichecker}; \code{VERIFICATION\_\allowbreak CERTIFICATE\_\allowbreak MULTI.json}).
+To reduce single-kernel trusted-computing-base (TCB) exposure on the standalone $\mathrm{U}(3)$ obstruction-killing cone, we ported \code{u3\_exists\_unobstructed} ($47$ files, $6{,}302$ LOC) to \code{leanprover/lean4:v4.35.0} against Mathlib rev.\ \code{56a005855ea17e0b\allowbreak 0958f73ec801ae14\allowbreak 0b0a1679}, exported its $31{,}224$ environment declarations (\code{export\_sha256: 98e43b22f38fd699\allowbreak e24973123da601eb\allowbreak 03dd10e03dc06e36\allowbreak 2e0c447fefebce41}), and executed \textbf{$6$ verification runs across $3$ independent checker implementation families}---the Lean~$4$ C++ reference kernel/\code{lean4checker}, the Rust independent checker \code{nanoda\_bin 0.4.17} \cite{BaileyNanoda} (with strict $3$-axiom whitelist), and the formally verified kernel family (\code{con-leche} in Lean and its Rust port \code{con-ron}, aligned with \cite{Carneiro2025}). All $6/6$ runs passed cleanly (Table~\ref{tab:multichecker}; \code{VERIFICATION\_\allowbreak CERTIFICATE\_\allowbreak MULTI.json}).
 
 \begin{table}[h]
 \centering
 \scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llllr@{}}
 \toprule
 Verification Run & Checker Family & Invocation / Mode & Status & Elapsed \\
@@ -297,10 +299,11 @@ Lean~$4$ kernel & C++ reference kernel & \code{lake env lean PrintAxioms.lean} &
 \code{lean4checker} (default) & C++ reference kernel & \code{leanchecker -{-}from-export} & \textbf{PASS} & $22.48\;\text{s}$ \\
 \code{lean4checker} (paranoid) & C++ reference kernel & \code{leanchecker-paranoid -{-}from-export} & \textbf{PASS} & $27.42\;\text{s}$ \\
 \code{nanoda\_bin 0.4.17} & Rust external kernel \cite{BaileyNanoda} & Strict $3$-axiom whitelist & \textbf{PASS} & $14.98\;\text{s}$ \\
-\code{con-leche} & Lean-in-Lean verified kernel & \code{con-leche -{-}verified} & \textbf{PASS} & $6.08\;\text{s}$ \\
-\code{con-ron} & Lean-in-Lean verified kernel & \code{con-ron -{-}verified} & \textbf{PASS} & $3.87\;\text{s}$ \\
+\code{con-leche} & Verified kernel family (Lean) & \code{con-leche -{-}verified} & \textbf{PASS} & $6.08\;\text{s}$ \\
+\code{con-ron} & Rust port of \code{con-leche} (verified) & \code{con-ron -{-}verified} & \textbf{PASS} & $3.87\;\text{s}$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \caption{Six-run independent kernel replay across three distinct checker implementation families on \code{u3\_exists\_\allowbreak unobstructed\_v435} ($31{,}224$ accepted declarations; $6/6$ PASS).}
 \label{tab:multichecker}
 \end{table}
@@ -461,7 +464,7 @@ preprint (\texttt{rh-outline.pdf}), November 29, 2026.
 \bibitem{Zwanziger2026}
 C.~Zwanziger,
 \emph{Three characters and arithmetic torsion (\texttt{grh-arithmetic-torsion})},
-GitHub repository and exposition (\texttt{three-characters-revised.pdf}), December 3, 2026,
+GitHub repository (commit \texttt{5dbf87f4ebdfb073e2fadbcca3cfb5eba66baef7}) and exposition (\texttt{three-characters-revised.pdf}), December 3, 2026,
 \url{https://github.com/zwanzigerc/grh-arithmetic-torsion}.
 
 \bibitem{Clozel2008}
@@ -502,18 +505,18 @@ GitHub repository (2021--2026),
 
 \bibitem{Carneiro2025}
 M.~Carneiro,
-\emph{Lean4Lean: Towards a verified typechecker for Lean, in Lean},
-in \emph{TYPES 2025}, LIPIcs \textbf{384} (2025),
+\emph{Lean4Lean: Verifying a Typechecker for Lean, in Lean},
+in \emph{31st Int.\ Conf.\ on Types for Proofs and Programs (TYPES 2025)}, LIPIcs \textbf{384} (2026), pp.~2:1--2:23,
 \url{https://doi.org/10.4230/LIPIcs.TYPES.2025.2}.
 
 \bibitem{AksoyPBOM2026}
 K.~E.~Aksoy,
-\emph{Proof Bill of Materials (PBOM v1.1.0): A Cryptographic Provenance, Anti-Cheat, and Multi-Kernel Certification Standard for Machine-Checked Proofs},
+\emph{Proof Bill of Materials (PBOM v1.1): A Machine-Verifiable Provenance, Licensing, and Multi-Checker Attestation Profile for Formal Mathematical Artifacts},
 Zenodo Concept DOI \url{https://doi.org/10.5281/zenodo.25561538} and \url{https://github.com/mathadoor-labs/pbom-standard}, December 2026.
 
 \bibitem{AksoyABC2026}
 K.~E.~Aksoy,
-\emph{Standalone Lean~4 Extraction and Audit of Witt Vanishing and Further Cones from the December 2026 \texttt{abc}/Vojta Archives},
+\emph{Minimal-Cone Extractions of the Witt Vanishing Engine and Selected Further Diophantine Theorems (Morton--Silverman, Erd\H{o}s--Ulam, and B\"uchi) from the December~2026 \texttt{abc} Lean~4 Releases},
 Zenodo Concept DOI \url{https://doi.org/10.5281/zenodo.25487889} and \url{https://github.com/mathadoor-labs/abc-further-cones}, December 2026.
 
 \end{thebibliography}

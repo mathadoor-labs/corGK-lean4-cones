@@ -6,7 +6,7 @@
     "ram_gib": 62,
     "os": "Linux x86_64"
   },
-  "scope_note": "Independent 6-run replay across 3 distinct checker implementation families (Lean 4 C++ kernel/lean4checker, Rust nanoda_bin 0.4.17, Lean-in-Lean con-leche/con-ron) executed on the Lean v4.35.0 port of the 47-file u3_exists_unobstructed cone.",
+  "scope_note": "Independent 6-run replay across 3 distinct checker implementation families (Lean 4 C++ kernel/lean4checker, Rust nanoda_bin 0.4.17, verified kernel family con-leche in Lean and its Rust port con-ron) executed on the Lean v4.35.0 port of the 47-file u3_exists_unobstructed cone.",
   "summary": {
     "packages_certified": 1,
     "verification_runs": 6,
@@ -16,6 +16,7 @@
   "package": {
     "package": "u3_exists_unobstructed_v435",
     "toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
     "cone_files": 47,
     "cone_nonempty_loc": 6302,
     "target_decls": [

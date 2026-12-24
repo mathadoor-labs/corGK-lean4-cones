@@ -6,7 +6,7 @@
 [![PBOM v1.1.0](https://img.shields.io/badge/PBOM-v1.1.0-teal.svg)](https://doi.org/10.5281/zenodo.25561538)
 [![Sorry](https://img.shields.io/badge/sorry-0-brightgreen.svg)](#verification-ledger)
 
-> **Author & Provenance:** Prepared by **Kasım Emre Aksoy** (ORCID [`0009-0009-9200-5274`](https://orcid.org/0009-0009-9200-5274)) using automated Python dependency-graph tooling and AI-assisted drafting under direct human supervision.  
+> **Author & Provenance:** Prepared by **Kasım Emre Aksoy** (ORCID [`0009-0009-9200-5274`](https://orcid.org/0009-0009-9200-5274)) using automated Python dependency-graph tooling and Google Gemini (December 2026) under direct human supervision.  
 > **All mathematical theorems and formal Lean proofs** isolated and explained here were originally proved by **Levent Alpöge** (with Claude) in the November 20, 2026 Lean 4 (`v4.33.1`) archive (`lean.tar.gz`, SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, accompanying *Remark* at https://alpo.ge/remark.pdf).  
 > Our contribution is strictly **minimal transitive dependency-cone isolation, deterministic zero-redistribution reconstruction, independent kernel verification, line-anchored human exposition, PBOM v1.1.0 certification, and semantic non-vacuity auditing**.
 
@@ -43,10 +43,10 @@ Because the upstream archive `lean.tar.gz` was published without an explicit ope
 
 ### 2. Multi-Kernel Independent Replay (`u3_exists_unobstructed_v435`, Lean `v4.35.0` Port)
 
-On the Lean `v4.35.0` port of the 47-file `u3_exists_unobstructed` cone (`31,224` exported declarations, `export_sha256: 98e43b22f38fd699...`), **6 verification runs across 3 independent checker implementation families** passed with 100% agreement (`VERIFICATION_CERTIFICATE_MULTI.json`):
+On the Lean `v4.35.0` port of the 47-file `u3_exists_unobstructed` cone (Mathlib rev. `56a00585`, `31,224` exported declarations, `export_sha256: 98e43b22f38fd699...`), **6 verification runs across 3 independent checker implementation families** passed with 100% agreement (`VERIFICATION_CERTIFICATE_MULTI.json`):
 - **Lean 4 C++ reference family:** `lean4` (`#print axioms`, `2.10 s`), `leanchecker --from-export` (`22.48 s`), `leanchecker-paranoid --from-export` (`27.42 s`)
 - **Rust independent kernel family:** `nanoda_bin 0.4.17` (`14.98 s`, strict 3-axiom whitelist)
-- **Lean-in-Lean verified kernel family:** `con-leche --verified` (`6.08 s`), `con-ron --verified` (`3.87 s`)
+- **Verified kernel family (Lean / Rust port):** `con-leche --verified` (`6.08 s`, Lean), `con-ron --verified` (`3.87 s`, Rust port of `con-leche`)
 
 ---
 
