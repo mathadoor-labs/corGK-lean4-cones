@@ -31,7 +31,7 @@ jobs:
           assert pbom["verification"]["static_anticheat"]["clean"] is True
           assert pbom["licensing"]["layers"][0]["spdx_id"] == "NOASSERTION"
           for k, v in pbom["verification"]["static_anticheat"].items():
-              if isinstance(v, int):
+              if isinstance(v, int) and not isinstance(v, bool):
                   assert v == 0, f"Non-zero anti-cheat hit: {k}={v}"
 
           all5 = json.loads(pathlib.Path("pbom_all_cones.json").read_text())
