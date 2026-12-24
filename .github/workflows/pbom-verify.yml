@@ -1,0 +1,67 @@
+name: PBOM v1.1.0 & Manifest Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify-pbom-and-manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate PBOM v1.1.0 manifests and cone file manifests
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+
+          pbom = json.loads(pathlib.Path("pbom_u3_exists_unobstructed.json").read_text())
+          assert pbom["pbom_spec_version"] == "1.1.0", f"Unexpected PBOM version: {pbom['pbom_spec_version']}"
+          assert pbom["artifact"]["source_file_count"] == 47
+          assert pbom["artifact"]["nonempty_loc"] == 6302
+          assert pbom["verification"]["static_anticheat"]["clean"] is True
+          assert pbom["licensing"]["layers"][0]["spdx_id"] == "NOASSERTION"
+          for k, v in pbom["verification"]["static_anticheat"].items():
+              if isinstance(v, int):
+                  assert v == 0, f"Non-zero anti-cheat hit: {k}={v}"
+
+          all5 = json.loads(pathlib.Path("pbom_all_cones.json").read_text())
+          expected = {
+              "cyclotomic_hv_quad_inertia": 16,
+              "u3_graded_lift_local_tame": 24,
+              "u3_exists_unobstructed": 47,
+              "gsp4_sha_cocycle_derivation": 1299,
+              "u3_corGK_engine": 3280,
+          }
+          for cname, nfiles in expected.items():
+              assert cname in all5, f"Missing PBOM for {cname}"
+              assert all5[cname]["artifact"]["source_file_count"] == nfiles
+              assert all5[cname]["verification"]["static_anticheat"]["clean"] is True
+
+          manifests = json.loads(pathlib.Path("CONE_FILE_MANIFESTS.json").read_text())
+          assert manifests["unique_file_count"] == 3326
+          for cname, nfiles in expected.items():
+              assert manifests["cones"][cname]["file_count"] == nfiles
+              assert manifests["cones"][cname]["pbom_tree_sha256"] == all5[cname]["artifact"]["tree_sha256"]
+              for fn in ["lakefile.toml", "lean-toolchain", "PrintAxioms.lean"]:
+                  assert pathlib.Path("templates", cname, fn).is_file(), f"Missing template {cname}/{fn}"
+
+          # Ensure zero third-party .lean files exist under src/ or extracted_cones/
+          third_party = [p for p in pathlib.Path(".").rglob("*.lean") if "templates" not in p.parts]
+          assert len(third_party) == 0, f"Unexpected third-party .lean files: {third_party}"
+          print("PBOM v1.1.0 & Zero-Redistribution Manifest Check: ALL PASSED (5/5 cones, 3,326 unique entries).")
+          PY
+
+      - name: Verify reconstruction script syntax
+        run: |
+          bash -n reconstruct_and_verify.sh
+          bash reconstruct_and_verify.sh --help

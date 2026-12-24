@@ -1,0 +1,2 @@
+import Development.AutomorphicArithmetic.AutomorphicVarieties.SymplecticGSp4.ExistsQuotientDerivationOfShaCocycle
+#print axioms UpperTheory.exists_quotientDerivation_of_shaCocycle

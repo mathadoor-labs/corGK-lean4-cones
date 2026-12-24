@@ -1,48 +1,44 @@
-NOTICE — Upstream Provenance, Non-Relicensing Disclaimer, and Rights Compliance
-================================================================================
+NOTICE — Upstream Provenance, Zero-Redistribution Compliance, and Licensing
+============================================================================
 
-1. Unmodified Lean 4.33.1 Source Excerpts (`extracted_cones/*/src/`)
---------------------------------------------------------------------
-The Lean 4 source files located inside `extracted_cones/*/src/` (3,326 unique
-modules across 5 nested cones) are verbatim, unmodified minimal transitive-import
-subsets extracted from:
+1. Zero Redistribution of Upstream Unlicensed Lean Sources (v1.2.0 Policy)
+--------------------------------------------------------------------------
+The upstream November 20, 2026 Lean 4 (v4.33.1) GRH proof archive:
 
   Author:   Levent Alpöge (with Claude)
-  Work:     November 20, 2026 Lean 4 (v4.33.1) GRH proof archive (`lean.tar.gz`)
-  URL:      https://alpo.ge/
+  Work:     Remark (https://alpo.ge/remark.pdf) and Lean 4.33.1 proof archive (`lean.tar.gz`)
+  URL:      https://alpo.ge/lean.tar.gz
   SHA-256:  9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc
 
-NON-RELICENSING DISCLAIMER:
-The upstream archive `lean.tar.gz` was distributed publicly without an explicit
-open-source software license file. Accordingly, Kasım Emre Aksoy makes NO claim
-of copyright ownership over `extracted_cones/*/src/` and does NOT relicense those
-files under CC-BY-4.0, Apache-2.0, or any other license. They are reproduced
-verbatim strictly for non-commercial academic verification, reproducibility, and
-independent Lean 4 kernel auditing. Reuse or redistribution of those Lean proof
-sources outside academic verification remains subject to the rights and permission
-of their original rights holder(s).
+was released publicly without an explicit open-source software license file
+(PBOM SPDX identifier: `NOASSERTION`).
+
+Starting with Version 1.2.0, to ensure strict copyright compliance across both
+GitHub and Zenodo, this release distributes ZERO third-party `.lean` proof
+files from `lean.tar.gz`. Instead, it distributes solely original exposition,
+exact file-path/SHA-256 manifests (`CONE_FILE_MANIFESTS.json`), PBOM v1.1.0
+manifests, build templates (`templates/*`), and the deterministic reconstruction
+script (`reconstruct_and_verify.sh`). Any verifier who downloads `lean.tar.gz`
+directly from https://alpo.ge/lean.tar.gz can reconstruct and independently
+compile all 5 standalone cones bit-for-bit locally.
 
 2. Upstream Mathlib4 Dependency
 -------------------------------
-Standalone builds fetch/depend on `leanprover-community/mathlib4` at commit:
+Standalone builds depend on `leanprover-community/mathlib4` at commit:
   0df444a360eaa60ab8c11dca51a86af692955474 (August 21, 2026)
 which is licensed under the Apache License, Version 2.0:
   https://github.com/leanprover-community/mathlib4/blob/master/LICENSE
 
 3. Original Contributions by Kasım Emre Aksoy (2026)
 ----------------------------------------------------
-- Exposition (`corGK_short_note.pdf`, `corGK_short_note.tex`, `README.md`,
-  `ATTRIBUTION.md`): Licensed under CC-BY-4.0.
-- Original verification scripts & harness files (`verify_all.sh`,
-  `PrintAxioms.lean` harnesses, `lakefile.toml` wrappers, JSON audit certificates):
+- Exposition & Documentation (`corGK_short_note.pdf`, `corGK_short_note.tex`,
+  `README.md`, `ATTRIBUTION.md`): Licensed under CC-BY-4.0 (see `LICENSE`).
+- Original Tooling, Manifests, Templates & Certificates
+  (`reconstruct_and_verify.sh`, `CONE_FILE_MANIFESTS.json`, `templates/*`,
+  `pbom_*.json`, `VERIFICATION_CERTIFICATE*.json`, `.github/workflows/*`):
   Licensed under Apache-2.0 (see `LICENSE-CODE-APACHE-2.0`).
 
-4. Rights Holder Contact / Takedown & Compliance
-------------------------------------------------
-If you are a rights holder of the upstream archive and wish to specify an explicit
-license, request an attribution update, or request removal of the verbatim source
-excerpts (leaving only our independent exposition and reproduction instructions),
-please contact:
-
+4. Contact
+----------
   Kasım Emre Aksoy — kasimemreaksoy@proton.me
   ORCID: https://orcid.org/0009-0009-9200-5274

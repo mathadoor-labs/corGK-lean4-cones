@@ -1,0 +1,3 @@
+import Development.AutomorphicArithmetic.AutomorphicVarieties.UnitaryThreeDeformations.ExistsUnobstructed
+
+#print axioms UpperTheory.V.UnitaryThreeInertia.exists_unobstructed

@@ -1,0 +1,58 @@
+{
+  "certificate_type": "MULTI_CHECKER_PARANOID_LEAN4_SEAL",
+  "generated_utc": "2026-12-20T13:51:49Z",
+  "hardware_reference": {
+    "cpu": "Intel Core Ultra 9 275HX (24 logical CPUs)",
+    "ram_gib": 62,
+    "os": "Linux x86_64"
+  },
+  "scope_note": "Independent 6-run replay across 3 distinct checker implementation families (Lean 4 C++ kernel/lean4checker, Rust nanoda_bin 0.4.17, Lean-in-Lean con-leche/con-ron) executed on the Lean v4.35.0 port of the 47-file u3_exists_unobstructed cone.",
+  "summary": {
+    "packages_certified": 1,
+    "verification_runs": 6,
+    "independent_checker_families": 3,
+    "total_checks_passed": "6/6 (100.0%)"
+  },
+  "package": {
+    "package": "u3_exists_unobstructed_v435",
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "cone_files": 47,
+    "cone_nonempty_loc": 6302,
+    "target_decls": [
+      "UpperTheory.V.UnitaryThreeInertia.exists_unobstructed"
+    ],
+    "declarations_accepted": 31224,
+    "export_sha256": "98e43b22f38fd699e24973123da601eb03dd10e03dc06e362e0c447fefebce41",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checkers": {
+      "lean4": {
+        "status": "PASS",
+        "elapsed_s": 2.1
+      },
+      "leanchecker_default": {
+        "status": "PASS",
+        "elapsed_s": 22.48
+      },
+      "leanchecker_paranoid": {
+        "status": "PASS",
+        "elapsed_s": 27.42
+      },
+      "nanoda_bin_rust": {
+        "status": "PASS",
+        "elapsed_s": 14.98
+      },
+      "con_leche_verified": {
+        "status": "PASS",
+        "elapsed_s": 6.08
+      },
+      "con_ron_verified": {
+        "status": "PASS",
+        "elapsed_s": 3.87
+      }
+    }
+  }
+}

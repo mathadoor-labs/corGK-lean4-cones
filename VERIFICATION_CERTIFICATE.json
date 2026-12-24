@@ -1,5 +1,5 @@
 {
-  "certificate_version": "1.0",
+  "certificate_version": "1.2.0",
   "generated_at_utc": "2026-12-13T10:39:06Z",
   "toolchain": {
     "lean_toolchain": "leanprover/lean4:v4.33.1",
@@ -31,9 +31,9 @@
   "cones": {
     "cyclotomic_hv_quad_inertia": {
       "name": "cyclotomic_hv_quad_inertia",
-      "path": "/home/mathadoor-labs/Desktop/Riemann/02_riemann_math_miner/extracted_cones/cyclotomic_hv_quad_inertia",
+      "path": "extracted_cones/cyclotomic_hv_quad_inertia",
       "root_module": "Development.AutomorphicArithmetic.CyclotomicBounds.ClassNumberBounds.InertiaRamification.HvQuadInertia",
-      "print_axioms_script": "/home/mathadoor-labs/Desktop/Riemann/02_riemann_math_miner/extracted_cones/cyclotomic_hv_quad_inertia/PrintAxioms.lean",
+      "print_axioms_script": "extracted_cones/cyclotomic_hv_quad_inertia/PrintAxioms.lean",
       "file_count": 16,
       "built_olean_count": 16,
       "nonempty_loc": 1389,
@@ -77,9 +77,9 @@
     },
     "u3_graded_lift_local_tame": {
       "name": "u3_graded_lift_local_tame",
-      "path": "/home/mathadoor-labs/Desktop/Riemann/02_riemann_math_miner/extracted_cones/u3_graded_lift_local_tame",
+      "path": "extracted_cones/u3_graded_lift_local_tame",
       "root_module": "Development.AutomorphicArithmetic.AutomorphicVarieties.UnitaryThreeDeformations.ExistsGradedLiftUnitaryLocalTame",
-      "print_axioms_script": "/home/mathadoor-labs/Desktop/Riemann/02_riemann_math_miner/extracted_cones/u3_graded_lift_local_tame/PrintAxioms.lean",
+      "print_axioms_script": "extracted_cones/u3_graded_lift_local_tame/PrintAxioms.lean",
       "file_count": 24,
       "built_olean_count": 24,
       "nonempty_loc": 3242,
@@ -118,9 +118,9 @@
     },
     "u3_exists_unobstructed": {
       "name": "u3_exists_unobstructed",
-      "path": "/home/mathadoor-labs/Desktop/Riemann/02_riemann_math_miner/extracted_cones/u3_exists_unobstructed",
+      "path": "extracted_cones/u3_exists_unobstructed",
       "root_module": "Development.AutomorphicArithmetic.AutomorphicVarieties.UnitaryThreeDeformations.ExistsUnobstructed",
-      "print_axioms_script": "/home/mathadoor-labs/Desktop/Riemann/02_riemann_math_miner/extracted_cones/u3_exists_unobstructed/PrintAxioms.lean",
+      "print_axioms_script": "extracted_cones/u3_exists_unobstructed/PrintAxioms.lean",
       "file_count": 47,
       "built_olean_count": 47,
       "nonempty_loc": 6302,
@@ -214,5 +214,10 @@
       "verified_at": "2026-12-14T01:22:26+03:00"
     }
   },
-  "pending_cones": {}
+  "pending_cones": {},
+  "hardware_reference": {
+    "cpu": "Intel Core Ultra 9 275HX (24 logical CPUs)",
+    "ram_gib": 62,
+    "os": "Linux x86_64"
+  }
 }
